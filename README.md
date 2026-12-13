@@ -81,7 +81,7 @@ g++ -std=c++17 -o build/test_format test/test_format.cpp
 
 The formula parser and formatter are in `src/CpqCore.h`, which has no Windows dependencies. The Notepad++ and Win32 parts are in `src/CpqPlugin.cpp`.
 
-Every push builds the DLL with GitHub Actions. Pushing a tag such as `v1.0.0` also publishes a release with the zip attached.
+Every push builds the DLL with GitHub Actions. Publishing a release on GitHub (Releases → Draft a new release) builds the DLL and attaches `CpqFormula.zip` to that release.
 
 ## License
 

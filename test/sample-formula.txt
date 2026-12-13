@@ -1,0 +1,6 @@
+[IF]([EQ](<*CTX( Quote.CustomField(QT_ORDER_TYPE) )*>,RENTAL)){
+[IF](<* ApprovalRequired *>){0}{[IF]([EQ](<*CTX( Quote.Total.Amount.Display )*>,0.00)){0}{1}[ENDIF]}[ENDIF]}{
+[IF]([AND](<* ApprovalRequired *>,[EQ](<*CTX( Quote.CustomField(QT_MANAGER_APPROVAL) )*>,))){0}{
+[IF]([EQ](<*CTX( Quote.CustomField(QT_SHIP_INTERNATIONAL))*>,YES)){
+[IF]([NEQ](<*CTX( Quote.CustomField(QT_SHIPPING_COST))*>,0.00)){[OR]([AND](
+[IF]([GT](<*CTX( Quote.CustomField(QT_EQUIPMENT_QTY) )*>,0)){1}{0}[ENDIF],[NEQ](<*CTX( Quote.CustomField(QT_PromoExpired) )*>,Yes),[NEQ](<*CTX( Quote.CustomField(QT_HAS_EQUIPMENT) )*>,FALSE)),[EQ](<*CTX( Quote.CustomField(QT_ACCESSORY_ONLY) )*>,Yes))}{0}[ENDIF]}{[AND]([IF]([GT](<*CTX( Quote.CustomField(QT_EQUIPMENT_QTY) )*>,0)){1}{0}[ENDIF],[NEQ](<*CTX( Quote.CustomField(QT_PromoExpired) )*>,Yes),[NEQ](<*CTX( Quote.CustomField(QT_HAS_EQUIPMENT) )*>,FALSE))}[ENDIF]}[ENDIF]}[ENDIF]
